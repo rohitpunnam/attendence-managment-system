@@ -1,0 +1,15 @@
+class Lab3P2 extends Lab3P1{
+      static int neu;
+
+      public static void display(){
+       System.out.println(view + neu);
+}
+ @override
+ public int show(){
+     return(view + neu);
+}
+
+public void peal(){
+    System.out.println("I am Child of Parent Class");
+   }  
+}

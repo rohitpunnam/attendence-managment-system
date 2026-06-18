@@ -1,0 +1,20 @@
+abstract class Creature{
+      abstract  public void sound();
+}
+
+abstract class lion extends Creature{
+      abstract  public void behave();
+}
+public class Tiger extends Lion {
+     @override
+     public void behave(){
+         System.out.println("Tiger Jumps");
+}
+@override
+public void sound(){
+        System.out.println("Tiger Sounds"):
+}
+public static void main(String...args){
+     System.out.println("Tiger Class");
+}
+}
