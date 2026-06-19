@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Voice of Silence</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- MediaPipe -->
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+
+  <style>
+    body { text-align: center; font-family: Arial; }
+    video, canvas { width: 320px; border-radius: 10px; }
+  </style>
+</head>
+
+<body>
+
+  <h2>🤚 Voice of Silence</h2>
+  <video id="video" autoplay></video>
+  <canvas id="canvas"></canvas>
+  <p id="status">Waiting for hand...</p>
+  <script>
+  const video = document.getElementById("video");
+  const canvas = document.getElementById("canvas");
+  const ctx = canvas.getContext("2d");
+  const statusText = document.getElementById("status");
+
+  const hands = new Hands({
+    locateFile: (file) =>
+      `https://cdn.jsdelivr.net/npm/@mediapipe/hands/${file}`
+  });
+
+  hands.setOptions({
+    maxNumHands: 1,
+    minDetectionConfidence: 0.5,
+    minTrackingConfidence: 0.5
+  });
+</script>
+<script>
+  const camera = new Camera(video, {
+    onFrame: async () => {
+      await hands.send({ image: video });
+    },
+    width: 320,
+    height: 320
+  });
+
+  camera.start();
+</script>
+<script>
+  hands.onResults((results) => {
+    canvas.width = video.videoWidth;
+    canvas.height = video.videoHeight;
+
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(results.image, 0, 0, canvas.width, canvas.height);
+
+    const landmarks = results.multiHandLandmarks[0];
+
+const indexUp = landmarks[8].y < landmarks[6].y;
+
+if (indexUp) {
+  statusText.innerText = "Gesture: I need help";
+} else {
+  statusText.innerText = "Show index finger";
+}
+
+  });
+</script>
+
+
+
+</body>
+</html>

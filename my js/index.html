@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Sign Language Project</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+
+<h2>Sign Language to Text & Voice</h2>
+
+<video id="video" autoplay playsinline muted></video>
+<p id="output">Detected Sign: ---</p>
+
+<button onclick="startCamera()">Start</button>
+<button onclick="stopCamera()">Stop</button>
+
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+<script src="./script.js"></script>
+
+</body>
+</html>

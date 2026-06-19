@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+<body>
+    <nav class="navbar bg-primary">
+        <div class="container-fluid d-flex justify-content-between">
+            <span class="text-white">Attedance Management System</span>
+            <div>
+                <span class="text-white me-3">Welcome Gurram Naga Venkata Sai Nitheesh</span>
+                <a href="login.html" class="text-white text-decoration-none">Logout</a>
+            </div>
+        </div>
+    </nav>
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-3">
+                <div class="list-group mt-3">
+                    <a href="dashboard.html" class="list-group-item list-group-item-action">Dashboard</a>
+                    <a href="students.html" class="list-group-item list-group-item-action">Students</a>
+                    <a href="#" class="list-group-item list-group-item-action active">Attedance</a>
+                    <a href="reports.html" class="list-group-item list-group-item-action">Reports</a>
+                </div>
+            </div>
+            <div class="col-md-9">
+                <h4 class="mt-md-3">Attedance</h4>
+                <p>Mark the Attedance</p>
+                <div class="container-fluid">
+                    <div class="card">
+                        <div class="card-body">
+                            <label class="form-label mb-1">Subject</label>
+                            <input type="text" class="form-control mb-2">
+                            <label class="form-label mb-1">Topics Covered</label>
+                            <input type="text" class="form-control mb-2">
+                            <label class="form-label mb-1">Date</label>
+                            <input type="date" class="form-control">    
+                        </div>
+                    </div>
+                </div>
+                <h5 class="mt-2">Students List</h5>
+                <table class="table table-bordered">
+                    <thead class="table-primary">
+                        <tr>
+                            <th>Roll no</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>24AG1A0585</td>
+                            <td>P</td>
+                        </tr>
+                        <tr>
+                            <td>24AG1A0586</td>
+                            <td>P</td>
+                        </tr>
+                        <tr>
+                            <td>24AG1A0587</td>
+                            <td>P</td>
+                        </tr>
+                        <tr>
+                            <td>24AG1A0589</td>
+                            <td>P</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+</body>
+</html>

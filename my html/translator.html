@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Translator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="navbar">
+  <h2>🔊 Voice of Silence</h2>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="#">Translator</a>
+  </nav>
+</header>
+
+<h1 style="text-align:center;">Sign Language Translator</h1>
+
+<div class="container">
+
+  <!-- Camera -->
+  <div class="camera-box">
+    <p>Camera is off</p>
+    <button class="btn" onclick="startCamera()">Start Camera</button>
+    <video id="video" autoplay></video>
+  </div>
+
+  <!-- Output -->
+  <div class="output-box">
+    <h3>Recognized Text</h3>
+    <textarea id="output" placeholder="Recognized gestures will appear here..."></textarea>
+
+    <button class="btn" onclick="speakText()">Speak Text</button>
+
+    <div class="instructions">
+      <h4>How to use</h4>
+      <ol>
+        <li>Click Start Camera</li>
+        <li>Show gesture</li>
+        <li>Text appears</li>
+        <li>Click Speak</li>
+      </ol>
+    </div>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
